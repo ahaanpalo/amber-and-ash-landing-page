@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amber &amp; Ash — Small-batch, single-origin tea</title>
+  <meta name="description" content="Whole-leaf tea sourced direct from four family gardens. Steeped in place, not in hurry.">
+
+  <!-- Display face (Newsreader) for headlines, Work Sans for body copy, JetBrains Mono for spec-style data -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <!-- Fixed-position header so the brand mark and menu toggle stay reachable while scrolling a long page -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+
+      <a href="#top" class="wordmark" aria-label="Amber & Ash — home">
+        Amber<span class="wordmark-amp">&amp;</span>Ash
+      </a>
+
+      <!-- Hamburger toggle: only visible/functional below the tablet breakpoint (see styles.css) -->
+      <button
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="primaryNav"
+        aria-label="Open menu"
+      >
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+
+      <nav class="primary-nav" id="primaryNav" aria-label="Primary">
+        <ul>
+          <li><a href="#origins">Origins</a></li>
+          <li><a href="#notes">Tasting notes</a></li>
+          <li><a href="#brew-guide">Brew guide</a></li>
+          <li><a href="#contact" class="nav-cta">Get the harvest box</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Backdrop that dims the page when the mobile menu is open; also closes the menu on click -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <!-- Signature element: instead of a headline paired with a decorative icon/illustration
+         (the default AI-landing-page shape), the hero's visual anchor is a shipping-crate
+         stencil built entirely from this batch's real data — lot number, garden, pick date,
+         weight. It's typographic rather than illustrative, and it does double duty: it looks
+         like something stamped on an actual tea crate, and it previews the "honest label"
+         claim in the copy right next to it. -->
+    <section class="hero" id="hero">
+      <div class="hero-inner">
+
+        <div class="hero-copy">
+          <p class="hero-eyebrow">Harvested small. Shipped slow.</p>
+
+          <h1 class="hero-headline">
+            Steeped in place, not in hurry.
+          </h1>
+
+          <p class="hero-sub">
+            We work with four family gardens across two harvest seasons a year —
+            whole-leaf tea picked, fired, and packed within days of arriving at your door.
+            No blending. No warehouse years. Just the leaf, honestly labeled.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#origins" class="btn btn-primary">Explore the harvest</a>
+            <a href="#brew-guide" class="btn btn-ghost">How we brew it</a>
+          </div>
+        </div>
+
+        <div class="hero-stamp" aria-hidden="true">
+          <div class="stamp-row stamp-row-top">
+            <span>A&amp;A CO.</span>
+            <span>LOT 0426</span>
+          </div>
+          <div class="stamp-divider"></div>
+          <dl class="stamp-grid">
+            <div><dt>Garden</dt><dd>Nilgiri, IN</dd></div>
+            <div><dt>Picked</dt><dd>14 Mar</dd></div>
+            <div><dt>Elevation</dt><dd>1,800m</dd></div>
+            <div><dt>Net wt.</dt><dd>250g</dd></div>
+          </dl>
+          <div class="stamp-divider"></div>
+          <p class="stamp-note">Fired within 48 hours of picking. Not blended with any other lot.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ORIGINS (context strip) ============ -->
+    <section class="origins" id="origins">
+      <div class="section-inner">
+        <h2 class="section-title">Four gardens, one honest label</h2>
+        <p class="section-lede">
+          Every bag names the garden, the elevation, and the week it was picked —
+          the same way a bottle of wine names its vineyard.
+        </p>
+
+        <ul class="origin-list">
+          <li class="origin-item">
+            <span class="origin-region">Nilgiri, India</span>
+            <span class="origin-elev">1,800 m</span>
+          </li>
+          <li class="origin-item">
+            <span class="origin-region">Alishan, Taiwan</span>
+            <span class="origin-elev">1,400 m</span>
+          </li>
+          <li class="origin-item">
+            <span class="origin-region">Wuyi, China</span>
+            <span class="origin-elev">600 m</span>
+          </li>
+          <li class="origin-item">
+            <span class="origin-region">Uji, Japan</span>
+            <span class="origin-elev">120 m</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============ FEATURE HIGHLIGHTS — styled as tasting-note / spec cards ============ -->
+    <!-- The mono-font "spec" row (steep time, temp, cups) is functional data, not decoration —
+         it mirrors how tea is actually described on a real bag, so the structure encodes real info. -->
+    <section class="notes" id="notes">
+      <div class="section-inner">
+        <h2 class="section-title">This season's tasting notes</h2>
+        <p class="section-lede">Four teas, four moods. Steep times are a starting point — trust your own tongue.</p>
+
+        <div class="note-grid">
+
+          <article class="note-card">
+            <p class="note-eyebrow">Black</p>
+            <h3 class="note-name">Nilgiri Frost</h3>
+            <p class="note-desc">Bright and brisk, with a cocoa finish that shows up after the second steep.</p>
+            <dl class="note-spec">
+              <div><dt>Steep</dt><dd>3:30</dd></div>
+              <div><dt>Temp</dt><dd>90&deg;C</dd></div>
+              <div><dt>Yield</dt><dd>3 steeps</dd></div>
+            </dl>
+          </article>
+
+          <article class="note-card">
+            <p class="note-eyebrow">Oolong</p>
+            <h3 class="note-name">Alishan High Mountain</h3>
+            <p class="note-desc">Creamy and floral, close to the smell of orchids after rain.</p>
+            <dl class="note-spec">
+              <div><dt>Steep</dt><dd>0:45</dd></div>
+              <div><dt>Temp</dt><dd>95&deg;C</dd></div>
+              <div><dt>Yield</dt><dd>5 steeps</dd></div>
+            </dl>
+          </article>
+
+          <article class="note-card">
+            <p class="note-eyebrow">Dark oolong</p>
+            <h3 class="note-name">Wuyi Rock</h3>
+            <p class="note-desc">Roasted and mineral, like warm stone — the one we reach for in winter.</p>
+            <dl class="note-spec">
+              <div><dt>Steep</dt><dd>0:20</dd></div>
+              <div><dt>Temp</dt><dd>100&deg;C</dd></div>
+              <div><dt>Yield</dt><dd>6 steeps</dd></div>
+            </dl>
+          </article>
+
+          <article class="note-card">
+            <p class="note-eyebrow">Green</p>
+            <h3 class="note-name">Uji Gyokuro</h3>
+            <p class="note-desc">Shade-grown and savory, almost broth-like. Sip slowly, it rewards patience.</p>
+            <dl class="note-spec">
+              <div><dt>Steep</dt><dd>1:30</dd></div>
+              <div><dt>Temp</dt><dd>60&deg;C</dd></div>
+              <div><dt>Yield</dt><dd>2 steeps</dd></div>
+            </dl>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BREW GUIDE (secondary feature strip) ============ -->
+    <section class="brew-guide" id="brew-guide">
+      <div class="section-inner brew-inner">
+        <div class="brew-copy">
+          <h2 class="section-title">No ceremony required</h2>
+          <p class="section-lede">
+            You don't need special equipment. A mug, a strainer, and a kettle
+            get you most of the way there. The spec sheet on every bag handles the rest.
+          </p>
+        </div>
+        <ol class="brew-steps">
+          <li><span class="step-num">1</span> Warm your vessel with a splash of hot water, then discard it.</li>
+          <li><span class="step-num">2</span> Add leaf — start with 2g per 100ml and adjust to taste.</li>
+          <li><span class="step-num">3</span> Steep at the temperature and time listed for that tea.</li>
+          <li><span class="step-num">4</span> Strain fully. Leaves left sitting in water turn bitter fast.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ CONTACT / CTA ============ -->
+    <section class="cta-band" id="contact">
+      <div class="section-inner cta-inner">
+        <h2 class="section-title cta-title">Get the next harvest box</h2>
+        <p class="section-lede">Shipped twice a year, right after picking. Space is limited per garden.</p>
+        <form class="signup-form" id="signupForm" novalidate>
+          <label for="email" class="visually-hidden">Email address</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          <button type="submit" class="btn btn-primary">Join the list</button>
+        </form>
+        <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="section-inner footer-inner">
+      <div class="footer-brand">
+        <span class="wordmark wordmark-footer">Amber<span class="wordmark-amp">&amp;</span>Ash</span>
+        <p>Whole-leaf tea, four gardens, twice a year.</p>
+      </div>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#origins">Origins</a></li>
+          <li><a href="#notes">Tasting notes</a></li>
+          <li><a href="#brew-guide">Brew guide</a></li>
+          <li><a href="#contact">Get the harvest box</a></li>
+        </ul>
+      </nav>
+
+      <div class="footer-meta">
+        <p>&copy; <span id="year"></span> Amber &amp; Ash Tea Co.</p>
+        <p>Packed and shipped from Siliguri, West Bengal.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

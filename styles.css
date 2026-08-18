@@ -1,0 +1,610 @@
+/* =====================================================================
+   AMBER & ASH — DESIGN TOKENS
+   Palette is built from the subject (tea, wood, brass equipment) rather
+   than a generic warm-neutral default: deep tea-leaf green as ink,
+   a khaki-leaning paper (not the common cream #F4F1EA), aged brass for
+   small accents, and a deep clay red reserved for the single CTA moment.
+   ===================================================================== */
+:root {
+  /* Color */
+  --ink: #232B20;          /* near-black, tinted green — primary text */
+  --ink-soft: #4B5645;     /* secondary text on paper */
+  --paper: #EDE7D6;        /* base background, khaki-leaning cream */
+  --paper-dim: #E2DAC3;    /* card / section backgrounds */
+  --paper-line: #CFC6AC;   /* hairlines, borders */
+  --moss: #48583A;         /* deep green accent, nav/footer bg */
+  --moss-ink: #DDE3D2;     /* text on moss */
+  --gold: #97772F;         /* brass accent — links, small marks */
+  --clay: #9A4429;         /* single reserved accent for CTAs */
+  --clay-dark: #7E3720;
+
+  /* Type */
+  --font-display: 'Newsreader', Georgia, serif;
+  --font-body: 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Courier New', monospace;
+
+  /* Layout */
+  --max-width: 1160px;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  --radius: 4px;
+  --header-h: 76px;
+}
+
+/* =====================================================================
+   RESET / BASE
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p, dl, ol, form { margin: 0; }
+button { font: inherit; cursor: pointer; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Reusable width-constrained wrapper used by every section */
+.section-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+/* Respect users who've asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .nav-toggle-bar, .primary-nav, .btn { transition: none !important; animation: none !important; }
+}
+
+/* Visible keyboard focus everywhere, styled to match the brand rather than the browser default */
+:focus-visible {
+  outline: 2px solid var(--clay);
+  outline-offset: 3px;
+}
+
+/* =====================================================================
+   HEADER / NAV
+   ===================================================================== */
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--header-h);
+  z-index: 100;
+  background: var(--paper);
+  border-bottom: 1px solid var(--paper-line);
+}
+.header-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.wordmark {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.35rem;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+}
+.wordmark-amp {
+  font-style: italic;
+  color: var(--gold);
+  margin: 0 0.05em;
+}
+
+/* --- Desktop nav (tablet and up) --- */
+.primary-nav ul {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 2.5vw, 2.25rem);
+}
+.primary-nav a {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+  padding-block: 0.35rem;
+  border-bottom: 1px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.primary-nav a:hover { color: var(--ink); border-color: var(--gold); }
+
+.nav-cta {
+  background: var(--moss);
+  color: var(--moss-ink) !important;
+  padding: 0.55rem 1.1rem !important;
+  border-radius: var(--radius);
+  border-bottom: none !important;
+}
+.nav-cta:hover { background: #3B4930; }
+
+/* Hamburger — hidden by default, shown only under the tablet breakpoint below */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 40px;
+  height: 40px;
+  background: none;
+  border: none;
+  padding: 0;
+}
+.nav-toggle-bar {
+  width: 100%;
+  height: 2px;
+  background: var(--ink);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+/* Animate hamburger -> X when menu is open */
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] .nav-toggle-bar:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+.nav-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(35, 43, 32, 0.35);
+  z-index: 90;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+.nav-backdrop.is-visible { display: block; opacity: 1; }
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero {
+  padding-top: calc(var(--header-h) + clamp(2.5rem, 8vw, 5.5rem));
+  padding-bottom: clamp(3rem, 8vw, 5rem);
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-dim) 100%);
+}
+.hero-inner {
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+.hero-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.5rem, 6.5vw, 4.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  max-width: 14ch;
+}
+.hero-sub {
+  margin-top: 1.5rem;
+  max-width: 46ch;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+.hero-actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.85rem 1.6rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-primary {
+  background: var(--clay);
+  color: #F6EFE2;
+}
+.btn-primary:hover { background: var(--clay-dark); }
+.btn-ghost {
+  background: transparent;
+  border-color: var(--paper-line);
+  color: var(--ink);
+}
+.btn-ghost:hover { border-color: var(--gold); }
+
+/* --- Signature hero element: a shipping-crate stamp built from real batch data ---
+   Typographic rather than illustrative, so it reads as evidence for the "honestly
+   labeled" claim in the copy rather than as decoration next to it. Rotated slightly
+   like a hand-stamped mark on a wooden crate. */
+.hero-stamp {
+  justify-self: start;
+  width: 100%;
+  max-width: 340px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  padding: 1.5rem 1.5rem 1.35rem;
+  transform: rotate(-1deg);
+  font-family: var(--font-mono);
+}
+
+.stamp-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink);
+  font-weight: 500;
+}
+/* The top row carries the brand mark + lot number — the part of a real crate
+   stencil that's stamped heaviest, so it gets the most weight and spacing here */
+.stamp-row-top {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  font-size: 0.82rem;
+  color: var(--clay);
+}
+
+.stamp-divider {
+  height: 1px;
+  background: var(--paper-line);
+  margin-block: 0.9rem;
+}
+
+.stamp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem 1rem;
+}
+.stamp-grid dt {
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--gold);
+}
+.stamp-grid dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.88rem;
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.stamp-note {
+  font-size: 0.74rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* =====================================================================
+   ORIGINS strip
+   ===================================================================== */
+.origins { padding-block: clamp(3rem, 7vw, 5rem); }
+.section-title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  color: var(--ink);
+  max-width: 20ch;
+}
+.section-lede {
+  margin-top: 0.85rem;
+  max-width: 56ch;
+  color: var(--ink-soft);
+  font-size: 1.02rem;
+}
+
+.origin-list {
+  margin-top: 2.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--paper-line);
+  border: 1px solid var(--paper-line);
+}
+.origin-item {
+  background: var(--paper);
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.origin-region {
+  font-weight: 600;
+  font-size: 0.98rem;
+}
+.origin-elev {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--gold);
+}
+
+/* =====================================================================
+   TASTING NOTES — feature cards styled like a spec sheet
+   ===================================================================== */
+.notes {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--paper-dim);
+}
+
+.note-grid {
+  margin-top: 2.5rem;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.note-card {
+  background: var(--paper);
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+.note-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.note-name {
+  font-family: var(--font-display);
+  font-size: 1.4rem;
+  font-weight: 500;
+  margin-top: 0.5rem;
+}
+.note-desc {
+  margin-top: 0.6rem;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+  flex-grow: 1;
+}
+
+/* The spec row: real brewing data set in monospace, like the print on the bag itself */
+.note-spec {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--paper-line);
+  display: flex;
+  gap: 1.5rem;
+}
+.note-spec dt {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+}
+.note-spec dd {
+  margin: 0.15rem 0 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--ink);
+}
+
+/* =====================================================================
+   BREW GUIDE
+   ===================================================================== */
+.brew-guide {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  background: var(--moss);
+  color: var(--moss-ink);
+}
+.brew-guide .section-title,
+.brew-guide .section-lede { color: var(--moss-ink); }
+.brew-guide .section-lede { opacity: 0.85; }
+
+.brew-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+.brew-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  counter-reset: step;
+}
+.brew-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  font-size: 1rem;
+  padding-block: 0.6rem;
+  border-top: 1px solid rgba(221, 227, 210, 0.2);
+}
+.step-num {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+/* =====================================================================
+   CTA BAND
+   ===================================================================== */
+.cta-band {
+  padding-block: clamp(3rem, 7vw, 5rem);
+  text-align: center;
+}
+.cta-inner { display: flex; flex-direction: column; align-items: center; }
+.cta-title { max-width: none; }
+.cta-band .section-lede { margin-inline: auto; }
+
+.signup-form {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 420px;
+}
+.signup-form input {
+  flex: 1;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--paper-line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--ink);
+}
+.signup-form input::placeholder { color: var(--ink-soft); opacity: 0.7; }
+.signup-form input:focus { border-color: var(--gold); }
+
+.form-status {
+  margin-top: 0.85rem;
+  font-size: 0.9rem;
+  color: var(--moss);
+  min-height: 1.2em;
+}
+.form-status.is-error { color: var(--clay); }
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.site-footer {
+  background: var(--ink);
+  color: var(--moss-ink);
+  padding-block: 3rem;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+.footer-brand p {
+  margin-top: 0.5rem;
+  color: rgba(221, 227, 210, 0.7);
+  font-size: 0.92rem;
+}
+.wordmark-footer { color: var(--moss-ink); }
+
+.footer-nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.footer-nav a {
+  font-size: 0.92rem;
+  color: rgba(221, 227, 210, 0.8);
+}
+.footer-nav a:hover { color: var(--moss-ink); }
+
+.footer-meta p {
+  font-size: 0.82rem;
+  color: rgba(221, 227, 210, 0.55);
+  margin-top: 0.3rem;
+}
+
+/* =====================================================================
+   RESPONSIVE BREAKPOINTS
+   Mobile-first-ish: base styles above already work down to small phones
+   (single-column grids). These media queries layer in the desktop nav
+   and switch grids to multi-column as space allows.
+   ===================================================================== */
+
+/* Small phones: tighten the spec row so it doesn't wrap awkwardly */
+@media (max-width: 420px) {
+  .note-spec { gap: 1rem; flex-wrap: wrap; }
+  .signup-form { flex-direction: column; }
+}
+
+/* Tablet and up: hero becomes two columns, origin list goes to 4-across */
+@media (min-width: 640px) {
+  .origin-list { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* Desktop nav breakpoint: below this, collapse into the hamburger menu */
+@media (max-width: 860px) {
+  .nav-toggle { display: flex; }
+
+  .primary-nav {
+    position: fixed;
+    top: var(--header-h);
+    right: 0;
+    height: calc(100vh - var(--header-h));
+    width: min(320px, 80vw);
+    background: var(--paper);
+    border-left: 1px solid var(--paper-line);
+    z-index: 95;
+    transform: translateX(100%);
+    transition: transform 0.28s ease;
+    overflow-y: auto;
+  }
+  .primary-nav.is-open { transform: translateX(0); }
+
+  .primary-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 1.5rem;
+  }
+  .primary-nav li { border-bottom: 1px solid var(--paper-line); }
+  .primary-nav a {
+    display: block;
+    padding: 1rem 0.25rem;
+    border-bottom: none !important;
+  }
+  .nav-cta {
+    display: block;
+    text-align: center;
+    margin-top: 1rem;
+  }
+}
+
+@media (min-width: 861px) {
+  .hero-inner { grid-template-columns: 1.1fr 0.9fr; }
+}
+
+@media (min-width: 700px) {
+  .brew-inner { grid-template-columns: 1fr 1fr; align-items: start; }
+  .footer-inner { grid-template-columns: 1.2fr 1fr 1fr; }
+}
+
+@media (max-width: 700px) {
+  .note-grid { grid-template-columns: 1fr; }
+}
+
+@media (min-width: 700px) and (max-width: 980px) {
+  .note-grid { grid-template-columns: repeat(2, 1fr); }
+}
